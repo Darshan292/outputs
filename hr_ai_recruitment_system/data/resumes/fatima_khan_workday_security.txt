@@ -1,0 +1,22 @@
+Name: Fatima Khan
+Email: fatima.khan@example.com
+Phone: +91 91234 88770
+Location: Gurugram
+
+Professional Summary
+Workday integration and security consultant with 6.3 years of experience. Strong in EIB, Studio, calculated fields, report writer, domain security, and production support. Domain experience includes banking and regulated employee data controls.
+
+Technical Skills
+Workday HCM, Core HR, EIB, Studio, Calculated Fields, Security, Reports, Integrations, Production Support.
+
+Certifications
+Workday Integration Certified.
+
+Project Experience
+Banking client: built secure EIB loads, integration validations, and reporting controls.
+Technology client: supported Core HR integration testing and production defect fixes.
+
+Commercials
+Expected salary: 29 LPA.
+Available immediate.
+

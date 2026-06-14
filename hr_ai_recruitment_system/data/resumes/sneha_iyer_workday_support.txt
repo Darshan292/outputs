@@ -1,0 +1,21 @@
+Name: Sneha Iyer
+Email: sneha.iyer@example.com
+Phone: +91 99887 66554
+Location: Chennai
+
+Professional Summary
+Workday HCM support consultant with 5.9 years of experience. Hands-on with Core HR, Absence, Time Tracking, testing, UAT coordination, and support tickets. Exposure is strongest in retail and shared services.
+
+Technical Skills
+Workday HCM, Core HR, Absence, Time Tracking, Testing, UAT, Production Support.
+
+Certifications
+Certification in progress.
+
+Project Experience
+Retail group: supported absence testing, time tracking defect triage, and user acceptance testing documentation.
+
+Commercials
+Expected salary: 26 LPA.
+Availability: 30 days.
+

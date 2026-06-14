@@ -1,0 +1,21 @@
+Name: Owen Patel
+Email: owen.patel@example.com
+Phone: +44 20 7946 0821
+Location: London
+
+Professional Summary
+HRIS program manager with 10.4 years of experience in SAP SuccessFactors Employee Central, payroll integrations, UAT governance, and HR transformation. Limited Workday exposure through integration governance and vendor coordination only.
+
+Technical Skills
+SAP SuccessFactors, Employee Central, Payroll, Integrations, UAT, Reports, Security.
+
+Certifications
+SAP EC Certified.
+
+Project Experience
+Insurance transformation program: managed Employee Central rollout, payroll dependencies, cutover governance, and test reporting.
+
+Commercials
+Expected salary: 58 LPA.
+Notice period: 30 days.
+

@@ -1,0 +1,22 @@
+Name: Priya Shah
+Email: priya.shah@example.com
+Phone: +91 98990 11223
+Location: Hyderabad
+
+Professional Summary
+Workday functional consultant with 6.8 years of HR technology delivery. Strong background in Workday HCM, Core HR, Recruiting, EIB loads, reports, security, and discovery sessions. Primary industry exposure: insurance and regulated HR operations.
+
+Technical Skills
+Workday HCM, Core HR, Workday Recruiting, EIB, Reports, Security, Discovery, UAT.
+
+Certifications
+Workday HCM Certified.
+
+Project Experience
+Insurance carrier: configured supervisory organizations, reports, and Core HR business process validations.
+Shared services client: supported UAT planning, report inventory, and production support.
+
+Commercials
+Expected CTC: 30 LPA.
+Notice period: 15 days.
+

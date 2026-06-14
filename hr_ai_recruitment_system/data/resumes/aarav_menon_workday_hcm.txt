@@ -1,0 +1,22 @@
+Name: Aarav Menon
+Email: aarav.menon@example.com
+Phone: +91 98765 21011
+Location: Bengaluru
+
+Professional Summary
+Senior Workday HCM Consultant with 8.2 years of HR transformation experience and 5 years of hands-on Workday HCM delivery. Healthcare implementation specialist with experience supporting hospital systems, regulated HR operations, UAT, cutover, and post-production support.
+
+Technical Skills
+Workday HCM, Core HR, Absence, Time Tracking, EIB, Studio, Calculated Fields, Integrations, Tenant Configuration, UAT, Production Support, Reports, Security.
+
+Certifications
+Workday HCM Certified.
+
+Project Experience
+Meridian Hospitals: Led Workday Core HR and Absence configuration for 18,000 employees. Built EIB loads, validation reports, and production support triage.
+Unity Care Network: Supported Time Tracking rollout, tenant configuration, calculated fields, and discovery workshops with HR and payroll teams.
+
+Commercials
+Expected salary: 34 LPA.
+Notice period: 21 days.
+

@@ -1,0 +1,22 @@
+Name: Daniel Rocha
+Email: daniel.rocha@example.com
+Phone: +1 415 555 0198
+Location: Remote US
+
+Professional Summary
+Senior Workday integration consultant with 9.1 years of experience. Deep expertise in Workday Studio, EIB, SOAP, REST, calculated fields, integration testing, and production support. Most recent domain experience is healthcare eligibility and payroll integrations.
+
+Technical Skills
+Workday HCM, Studio, EIB, Integrations, SOAP, REST, Calculated Fields, Reports, Security, Production Support.
+
+Certifications
+Workday Integration Certified.
+
+Project Experience
+Hospital network: built eligibility integrations, EIB conversion templates, integration monitoring dashboards, and defect triage model.
+Health insurer: supported Core HR integration mapping and UAT readiness.
+
+Commercials
+Rate expectation: 45 LPA.
+Available immediate.
+

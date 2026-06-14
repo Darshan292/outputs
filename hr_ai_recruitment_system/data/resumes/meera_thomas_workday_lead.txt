@@ -1,0 +1,23 @@
+Name: Meera Thomas
+Email: meera.thomas@example.com
+Phone: +91 96666 11990
+Location: Kochi
+
+Professional Summary
+Workday HCM delivery lead with 8.7 years of experience across healthcare and insurance clients. Strong functional and integration handoff experience. Comfortable leading discovery workshops, tenant configuration, UAT, and stakeholder sign-off.
+
+Technical Skills
+Workday HCM, Core HR, Absence, Time Tracking, Studio, EIB, Integrations, Calculated Fields, Tenant Configuration, Discovery Workshops, UAT, Production Support.
+
+Certifications
+Workday HCM Certified.
+Workday Integration Certified.
+
+Project Experience
+Healthcare provider modernization: owned Core HR design, absence plan configuration, integration field mapping, regression testing, and support transition.
+Insurance HR shared services: led workshop notes, reports, security validation, and release readiness.
+
+Commercials
+Expected salary: 36 LPA.
+Availability: 20 days.
+

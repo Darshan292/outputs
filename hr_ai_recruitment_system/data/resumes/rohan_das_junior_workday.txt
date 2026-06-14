@@ -1,0 +1,21 @@
+Name: Rohan Das
+Email: rohan.das@example.com
+Phone: +91 97777 33002
+Location: Kolkata
+
+Professional Summary
+Junior Workday support analyst with 4.2 years of experience. Healthcare ticketing exposure and test execution experience. Needs senior supervision for design workshops, tenant configuration, and complex integrations.
+
+Technical Skills
+Workday HCM, Testing, Support Tickets, UAT, Production Support.
+
+Certifications
+None.
+
+Project Experience
+Healthcare support desk: resolved Workday HCM tickets, prepared test evidence, and supported release validation.
+
+Commercials
+Expected salary: 18 LPA.
+Available immediate.
+

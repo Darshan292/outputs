@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TalentOS AI</title>
+  <link rel="stylesheet" href="/assets/styles.css" />
+</head>
+<body>
+  <div class="app">
+    <aside>
+      <div class="brand"><span>T</span><strong>TalentOS AI</strong></div>
+      <button data-view="dashboard" class="active">Dashboard</button>
+      <button data-view="requisition">Requisition</button>
+      <button data-view="intake">Resume Intake</button>
+      <button data-view="candidates">Candidates</button>
+      <button data-view="pipeline">Pipeline</button>
+      <button data-view="architecture">AI Architecture</button>
+      <p>PII masking, LLM extraction, vector similarity, structured scorecards, and workflow controls.</p>
+    </aside>
+    <main>
+      <header>
+        <div>
+          <h1 id="title">Dashboard</h1>
+          <p id="subtitle">Enterprise hiring command center</p>
+        </div>
+        <div class="actions">
+          <button id="ingestBtn">Ingest Dummy Resumes</button>
+          <button id="rankBtn" class="primary">Run Hybrid AI Match</button>
+        </div>
+      </header>
+      <section id="content"></section>
+    </main>
+  </div>
+
+  <dialog id="candidateDialog">
+    <div class="dialog-head">
+      <div>
+        <h2 id="candidateTitle">Candidate</h2>
+        <p id="candidateSub"></p>
+      </div>
+      <button id="closeDialog">Close</button>
+    </div>
+    <div id="candidateBody"></div>
+  </dialog>
+
+  <script src="/assets/app.js"></script>
+</body>
+</html>

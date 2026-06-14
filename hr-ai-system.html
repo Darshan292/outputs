@@ -1,0 +1,979 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TalentOS AI - Enterprise Hiring System</title>
+  <style>
+    :root {
+      --ink: #17202a;
+      --muted: #657181;
+      --line: #d9dee7;
+      --soft: #f4f7fb;
+      --panel: #ffffff;
+      --nav: #101820;
+      --teal: #0f766e;
+      --blue: #2563eb;
+      --amber: #b7791f;
+      --red: #b42318;
+      --green: #15803d;
+      --violet: #6d28d9;
+      --shadow: 0 12px 32px rgba(23, 32, 42, 0.08);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: #eef2f6;
+      min-height: 100vh;
+    }
+
+    button, input, textarea, select { font: inherit; }
+    button { cursor: pointer; }
+
+    .shell {
+      display: grid;
+      grid-template-columns: 252px minmax(0, 1fr);
+      min-height: 100vh;
+    }
+
+    aside {
+      background: var(--nav);
+      color: #eef6f6;
+      padding: 22px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      font-size: 20px;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      background: #22c55e;
+      color: #082014;
+      border-radius: 7px;
+      font-weight: 900;
+    }
+
+    nav { display: grid; gap: 7px; }
+    .nav-btn {
+      width: 100%;
+      color: #dbe7ec;
+      border: 0;
+      background: transparent;
+      padding: 11px 12px;
+      border-radius: 7px;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      text-align: left;
+    }
+    .nav-btn.active, .nav-btn:hover { background: #21303d; color: #ffffff; }
+    .nav-icon { width: 22px; text-align: center; font-weight: 800; }
+
+    .security-note {
+      margin-top: auto;
+      border-top: 1px solid rgba(255,255,255,0.12);
+      padding-top: 18px;
+      font-size: 12px;
+      color: #b8c7cf;
+      line-height: 1.45;
+    }
+
+    main {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      background: #ffffff;
+      border-bottom: 1px solid var(--line);
+      padding: 18px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    h1 { margin: 0; font-size: 23px; letter-spacing: 0; }
+    .subhead { margin-top: 4px; color: var(--muted); font-size: 13px; }
+    .header-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+
+    .btn {
+      border: 1px solid var(--line);
+      background: #ffffff;
+      color: var(--ink);
+      min-height: 38px;
+      border-radius: 7px;
+      padding: 8px 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .btn.primary { background: var(--teal); color: #ffffff; border-color: var(--teal); }
+    .btn.blue { background: var(--blue); color: #ffffff; border-color: var(--blue); }
+    .btn.danger { background: #fff4f2; color: var(--red); border-color: #f5c6c0; }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .content { padding: 24px 28px 34px; display: grid; gap: 18px; }
+    .view { display: none; }
+    .view.active { display: grid; gap: 18px; }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .metric, .panel, .candidate-card, .job-card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+    }
+    .metric { padding: 16px; }
+    .metric .label { color: var(--muted); font-size: 12px; text-transform: uppercase; font-weight: 800; }
+    .metric .value { font-size: 28px; font-weight: 900; margin-top: 5px; }
+    .metric .delta { font-size: 12px; margin-top: 6px; color: var(--teal); }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(360px, 0.85fr);
+      gap: 18px;
+      align-items: start;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .panel { padding: 18px; min-width: 0; overflow-x: auto; }
+    .panel-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    h2 { margin: 0; font-size: 17px; }
+    h3 { margin: 0 0 10px; font-size: 14px; }
+
+    label { display: grid; gap: 6px; color: var(--muted); font-size: 12px; font-weight: 800; }
+    input, textarea, select {
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      padding: 10px;
+      color: var(--ink);
+      background: #ffffff;
+      width: 100%;
+    }
+    textarea { min-height: 120px; resize: vertical; line-height: 1.45; }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .span-2 { grid-column: 1 / -1; }
+
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+    .tab {
+      border: 1px solid var(--line);
+      background: #ffffff;
+      padding: 7px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--muted);
+    }
+    .tab.active { background: #dff7f3; color: #0b5d57; border-color: #9bd9d0; }
+
+    .jd-output {
+      white-space: pre-wrap;
+      line-height: 1.5;
+      background: #f8fafc;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      padding: 14px;
+      max-height: 520px;
+      overflow: auto;
+      font-size: 13px;
+    }
+
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .searchbar { max-width: 360px; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #ffffff;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+    }
+    th, td {
+      padding: 11px 10px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+      font-size: 13px;
+    }
+    th {
+      background: #f7f9fc;
+      color: var(--muted);
+      text-transform: uppercase;
+      font-size: 11px;
+      letter-spacing: 0;
+    }
+    tr:last-child td { border-bottom: 0; }
+
+    .score {
+      display: inline-grid;
+      place-items: center;
+      min-width: 46px;
+      min-height: 28px;
+      border-radius: 999px;
+      font-weight: 900;
+      color: #ffffff;
+      background: var(--teal);
+    }
+    .score.mid { background: var(--amber); }
+    .score.low { background: var(--red); }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 24px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: #eef2f6;
+      color: #3f4d5e;
+      font-size: 12px;
+      font-weight: 800;
+      margin: 2px;
+    }
+    .pill.green { background: #dcfce7; color: #166534; }
+    .pill.blue { background: #dbeafe; color: #1e40af; }
+    .pill.red { background: #fee2e2; color: #991b1b; }
+    .pill.violet { background: #ede9fe; color: #5b21b6; }
+
+    .candidate-card { padding: 14px; display: grid; gap: 10px; }
+    .candidate-head { display: flex; justify-content: space-between; gap: 12px; align-items: start; }
+    .candidate-name { font-weight: 900; }
+    .small { color: var(--muted); font-size: 12px; line-height: 1.45; }
+    .muted { color: var(--muted); }
+
+    .pipeline {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(220px, 1fr));
+      gap: 12px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+    .stage {
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 12px;
+      min-height: 310px;
+    }
+    .stage-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 900;
+      margin-bottom: 10px;
+    }
+    .stage-list { display: grid; gap: 10px; }
+
+    .activity {
+      display: grid;
+      gap: 10px;
+      max-height: 430px;
+      overflow: auto;
+    }
+    .activity-row {
+      border-left: 3px solid var(--blue);
+      padding: 8px 10px;
+      background: #f8fafc;
+      border-radius: 0 7px 7px 0;
+      font-size: 13px;
+    }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(16, 24, 32, 0.52);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 50;
+    }
+    .modal.open { display: flex; }
+    .modal-body {
+      width: min(920px, 96vw);
+      max-height: 90vh;
+      overflow: auto;
+      background: #ffffff;
+      border-radius: 8px;
+      box-shadow: 0 28px 80px rgba(0,0,0,0.25);
+      border: 1px solid var(--line);
+    }
+    .modal-head {
+      padding: 16px 18px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      background: #ffffff;
+      z-index: 2;
+    }
+    .modal-content { padding: 18px; display: grid; gap: 14px; }
+
+    .analysis-box {
+      border: 1px solid #c7d2fe;
+      background: #f8faff;
+      border-radius: 8px;
+      padding: 13px;
+      line-height: 1.45;
+      font-size: 13px;
+    }
+    .risk { border-color: #fecaca; background: #fff7f7; }
+
+    .bar {
+      height: 8px;
+      border-radius: 999px;
+      background: #e5e7eb;
+      overflow: hidden;
+    }
+    .bar span { display: block; height: 100%; background: var(--teal); }
+
+    .empty {
+      padding: 22px;
+      border: 1px dashed #b9c2cf;
+      border-radius: 8px;
+      text-align: center;
+      color: var(--muted);
+      background: #fbfcfe;
+    }
+
+    @media (max-width: 980px) {
+      .shell { grid-template-columns: 1fr; }
+      aside { position: static; }
+      nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .metrics, .grid-2, .grid-3, .form-grid { grid-template-columns: 1fr; }
+      .span-2 { grid-column: auto; }
+      header { align-items: flex-start; flex-direction: column; }
+      .content { padding: 18px 14px 28px; }
+      th, td { min-width: 120px; }
+      th:last-child, td:last-child { min-width: 86px; }
+      .header-actions, .toolbar { width: 100%; }
+      .header-actions > *, .toolbar > * { max-width: 100%; }
+      input[type="file"] { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <aside>
+      <div class="brand"><span class="brand-mark">T</span><span>TalentOS AI</span></div>
+      <nav id="nav"></nav>
+      <div class="security-note">
+        PII masking, audit logs, explainable ranking, budget controls, and stage governance are modeled in this prototype.
+      </div>
+    </aside>
+
+    <main>
+      <header>
+        <div>
+          <h1 id="pageTitle">Executive Dashboard</h1>
+          <div class="subhead" id="pageSubtitle">AI-powered requisition to offer orchestration for enterprise staffing teams.</div>
+        </div>
+        <div class="header-actions">
+          <button class="btn" id="seedBtn" title="Restore the seeded enterprise demo data">Reset Demo</button>
+          <button class="btn primary" id="rankBtn" title="Run vector-style matching and compliance checks">Run AI Match</button>
+        </div>
+      </header>
+
+      <section class="content">
+        <section class="view active" id="dashboard"></section>
+        <section class="view" id="requisition"></section>
+        <section class="view" id="candidates"></section>
+        <section class="view" id="pipeline"></section>
+        <section class="view" id="analytics"></section>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal" id="candidateModal" aria-hidden="true">
+    <div class="modal-body">
+      <div class="modal-head">
+        <div>
+          <h2 id="modalTitle">Candidate</h2>
+          <div class="small" id="modalSub"></div>
+        </div>
+        <button class="btn" id="closeModal">Close</button>
+      </div>
+      <div class="modal-content" id="modalContent"></div>
+    </div>
+  </div>
+
+  <script>
+    const stages = ["Shortlisted", "Screening", "Technical", "Client Round", "Offer"];
+    const navItems = [
+      ["dashboard", "D", "Dashboard", "Hiring command center"],
+      ["requisition", "R", "Requisition", "Client intake and JD generation"],
+      ["candidates", "C", "Candidates", "Resume parsing, masking, vector ranking"],
+      ["pipeline", "P", "Pipeline", "Interviews, comments, scorecards"],
+      ["analytics", "A", "Analytics", "Quality, budget, compliance insights"]
+    ];
+
+    const requirementTemplate = `Client: Meridian Health Services
+Role: Senior Workday HCM Consultant
+Location: Hybrid - Bengaluru / remote overlap with US Eastern hours
+Headcount: 3 consultants
+Contract length: 12 months with extension path
+Budget: INR 38 LPA equivalent or USD 52/hour vendor rate cap
+Experience: 6+ years, with 4+ years hands-on Workday HCM
+Must have: Workday HCM, Core HR, Absence, Time Tracking, EIB, Studio, calculated fields, integrations, tenant configuration, discovery workshops, UAT, production support
+Certifications: Workday HCM certification preferred; integration certification a plus
+Domain: Healthcare, insurance, regulated HR operations preferred
+Assets required: laptop, secure VPN, Workday sandbox access, client email, background verification
+Start date: within 30 days
+Selection process: recruiter screen, technical Workday panel, client stakeholder round, commercial approval`;
+
+    const seedCandidates = [
+      ["Aarav Menon", "aarav.menon@example.com", "+91 98765 21011", "Bengaluru", 8.2, 34, ["Workday HCM","Core HR","Absence","Time Tracking","EIB","Studio","Calculated Fields","UAT"], ["Workday HCM Certified"], "Healthcare", "Available in 21 days", "Implemented Workday HCM for two hospital networks, led absence rollout, built EIB loads and production support model."],
+      ["Priya Shah", "priya.shah@example.com", "+91 98990 11223", "Hyderabad", 6.8, 30, ["Workday HCM","Core HR","Recruiting","EIB","Reports","Security","Discovery"], ["Workday HCM Certified"], "Insurance", "Available in 15 days", "Configured Core HCM and supervisory organizations for insurance client, strong stakeholder workshops and reporting."],
+      ["Daniel Rocha", "daniel.rocha@example.com", "+1 415 555 0198", "Remote US", 9.1, 45, ["Workday HCM","Studio","Integrations","SOAP","REST","EIB","Calculated Fields","Production Support"], ["Workday Integration Certified"], "Healthcare", "Immediate", "Senior integration consultant with hospital payroll and eligibility feeds, strong Workday Studio and calculated fields."],
+      ["Sneha Iyer", "sneha.iyer@example.com", "+91 99887 66554", "Chennai", 5.9, 26, ["Workday HCM","Core HR","Absence","Time Tracking","Testing","UAT"], [], "Retail", "Available in 30 days", "Functional consultant with HCM support, absence testing, UAT coordination, less integration exposure."],
+      ["Marcus Lee", "marcus.lee@example.com", "+1 212 555 0173", "New Jersey", 7.5, 51, ["Workday HCM","Core HR","Compensation","Security","Tenant Configuration","UAT"], ["Workday HCM Certified"], "Healthcare", "Available in 45 days", "Led tenant configuration and Core HR stabilization for healthcare provider; budget slightly above cap."],
+      ["Nisha Kulkarni", "nisha.k@example.com", "+91 90000 44771", "Pune", 7.1, 32, ["Workday HCM","Absence","Time Tracking","EIB","Reports","Production Support","Discovery"], ["Workday HCM Certified"], "Healthcare", "Available in 14 days", "Strong absence and time tracking consultant from a managed services background with healthcare HR operations."],
+      ["Owen Patel", "owen.patel@example.com", "+44 20 7946 0821", "London", 10.4, 58, ["SAP SuccessFactors","Employee Central","Payroll","Integrations","UAT"], ["SAP EC Certified"], "Insurance", "Available in 30 days", "Excellent HRIS leader, but Workday exposure is limited to adjacent integration governance."],
+      ["Fatima Khan", "fatima.khan@example.com", "+91 91234 88770", "Gurugram", 6.3, 29, ["Workday HCM","Core HR","EIB","Studio","Calculated Fields","Security","Reports"], ["Workday Integration Certified"], "Banking", "Immediate", "Integration-focused Workday consultant with EIB, Studio, security, calculated fields and report writer experience."],
+      ["Rohan Das", "rohan.das@example.com", "+91 97777 33002", "Kolkata", 4.2, 18, ["Workday HCM","Testing","Support","Tickets"], [], "Healthcare", "Immediate", "Junior Workday support analyst with healthcare tickets and test execution experience."],
+      ["Meera Thomas", "meera.thomas@example.com", "+91 96666 11990", "Kochi", 8.7, 36, ["Workday HCM","Core HR","Absence","Time Tracking","Studio","EIB","Tenant Configuration","Client Workshops"], ["Workday HCM Certified","Workday Integration Certified"], "Healthcare", "Available in 20 days", "End-to-end Workday delivery lead for hospital group; strong workshops, tenant configuration, and integration handoff."]
+    ];
+
+    function expandSeeds() {
+      const names = ["Kavya Rao","Imran Sheikh","Neel Verma","Sophia Carter","Anika Bose","Vikram Sethi","Elena Garcia","Harish Nair","Tara Singh","Aditya Jain","Lina Morgan","Sanjay Reddy","Maya Chen","Ishan Roy","Leah Wilson","Kabir Arora","Zara Dsouza","Noah Smith","Aisha Rahman","Dev Malhotra","Ritu Sharma","Amelia Brown","Karan Gill","Sara Ali","Thomas Green","Pooja Bhat","Amit Sinha","Rachel Adams","Jay Mehta","Ira Kapoor","Manav Joshi","Kiara Nair","Arjun Pillai","Nora Evans","Sahil Khan","Emily Ross","Varun Bansal","Diya Sen","Neil Walker","Tanvi Gupta","Peter Hall","Isha Saxena","Rhea Nambiar","Raghav Bedi","Clara Scott","Yusuf Ansari","Gauri Mishra","Joel King","Vidya Raman","Samar Qureshi","Nikhil Kapoor","Alia Fernandes","Mohan Prasad","Sonia Dutta","Reed Turner","Parth Vyas","Mina George","Kunal Chopra"];
+      const skillPools = [
+        ["Workday HCM","Core HR","Absence","Time Tracking","EIB","Reports"],
+        ["Workday HCM","Studio","Integrations","Calculated Fields","Security","REST"],
+        ["SAP SuccessFactors","Employee Central","Payroll","UAT","Reports"],
+        ["Workday HCM","Recruiting","Core HR","Discovery","UAT","Tenant Configuration"],
+        ["Workday HCM","Production Support","EIB","Reports","Security","Tickets"]
+      ];
+      const domains = ["Healthcare","Insurance","Banking","Retail","Technology"];
+      const certs = [["Workday HCM Certified"],["Workday Integration Certified"],[],["Workday HCM Certified","Workday Integration Certified"]];
+      const generated = names.map((name, index) => {
+        const pool = skillPools[index % skillPools.length];
+        const exp = +(3.5 + (index % 10) * 0.7 + (index % 3) * 0.3).toFixed(1);
+        const rate = 20 + (index % 12) * 3;
+        const domain = domains[index % domains.length];
+        const email = name.toLowerCase().replaceAll(" ", ".") + "@example.com";
+        const phone = (index % 2 ? "+91 98" : "+1 303 555 ") + String(100000 + index * 137).slice(0, 6);
+        const summary = `${exp} years in HR transformation with ${pool.slice(0, 4).join(", ")}. Domain exposure: ${domain}. ${index % 4 === 0 ? "Led regulated UAT and production cutover." : "Supported configuration, testing, and stakeholder documentation."}`;
+        return [name, email, phone, index % 3 === 0 ? "Bengaluru" : index % 3 === 1 ? "Remote" : "Hyderabad", exp, rate, pool, certs[index % certs.length], domain, index % 5 === 0 ? "Immediate" : `Available in ${14 + (index % 4) * 7} days`, summary];
+      });
+      return seedCandidates.concat(generated).map((row, id) => makeCandidate(row, id + 1));
+    }
+
+    function makeCandidate(row, id) {
+      const [name, email, phone, location, experience, rate, skills, certifications, domain, availability, summary] = row;
+      return {
+        id,
+        name, email, phone, location, experience, rate, skills, certifications, domain, availability, summary,
+        source: id <= 10 ? "Strategic vendor" : ["Career portal","LinkedIn partner","Vendor panel","Referral"][id % 4],
+        stage: id <= 8 ? "Shortlisted" : "Resume Bank",
+        score: 0,
+        risk: "",
+        masked: "",
+        extracted: {},
+        notes: id <= 3 ? ["Strong first-pass match. Validate notice period and certification evidence."] : []
+      };
+    }
+
+    let state = {
+      view: "dashboard",
+      requirement: requirementTemplate,
+      jobTitle: "Senior Workday HCM Consultant",
+      budget: 38,
+      headcount: 3,
+      selectedCandidateId: null,
+      candidates: expandSeeds(),
+      activities: [
+        "Client requisition imported for Senior Workday HCM Consultant.",
+        "Resume bank initialized with vendor, portal, and referral sources.",
+        "PII redaction policy enabled before AI extraction."
+      ],
+      filters: { q: "", stage: "All", minScore: 0 }
+    };
+
+    function tokenize(text) {
+      return (text || "").toLowerCase().replace(/[^a-z0-9+#. ]/g, " ").split(/\s+/).filter(Boolean);
+    }
+
+    function maskPII(candidate) {
+      let source = `${candidate.name}\n${candidate.email}\n${candidate.phone}\n${candidate.location}\n${candidate.summary}\nSkills: ${candidate.skills.join(", ")}\nCertifications: ${candidate.certifications.join(", ") || "None"}`;
+      const map = {};
+      source = source.replace(candidate.name, "NAME_1"); map.NAME_1 = candidate.name;
+      source = source.replace(candidate.email, "EMAIL_1"); map.EMAIL_1 = candidate.email;
+      source = source.replace(candidate.phone, "PHONE_1"); map.PHONE_1 = candidate.phone;
+      return { masked: source, map };
+    }
+
+    function requirementSignals() {
+      const text = state.requirement;
+      const skills = ["Workday HCM","Core HR","Absence","Time Tracking","EIB","Studio","Calculated Fields","Integrations","Tenant Configuration","UAT","Production Support","Discovery","Security","Reports"];
+      return {
+        tokens: tokenize(text),
+        skills: skills.filter(skill => text.toLowerCase().includes(skill.toLowerCase())),
+        domain: text.toLowerCase().includes("healthcare") ? "Healthcare" : "",
+        budget: Number(state.budget) || 38,
+        minExperience: 6
+      };
+    }
+
+    function runMatch() {
+      const req = requirementSignals();
+      state.candidates = state.candidates.map(candidate => {
+        const pii = maskPII(candidate);
+        const skillHits = req.skills.filter(skill => candidate.skills.map(s => s.toLowerCase()).includes(skill.toLowerCase()));
+        const candidateTokens = tokenize(`${candidate.summary} ${candidate.skills.join(" ")} ${candidate.domain} ${candidate.certifications.join(" ")}`);
+        const tokenHits = req.tokens.filter(t => candidateTokens.includes(t)).length;
+        const skillScore = req.skills.length ? skillHits.length / req.skills.length : 0;
+        const expScore = Math.min(candidate.experience / req.minExperience, 1);
+        const budgetScore = candidate.rate <= req.budget ? 1 : Math.max(0, 1 - (candidate.rate - req.budget) / req.budget);
+        const certScore = candidate.certifications.some(c => c.toLowerCase().includes("workday")) ? 1 : 0.45;
+        const domainScore = candidate.domain === req.domain ? 1 : 0.62;
+        const semanticScore = Math.min(tokenHits / 30, 1);
+        const score = Math.round((skillScore * 42 + expScore * 18 + budgetScore * 14 + certScore * 12 + domainScore * 8 + semanticScore * 6));
+        const risks = [];
+        if (candidate.rate > req.budget) risks.push("Above budget");
+        if (candidate.experience < req.minExperience) risks.push("Below experience floor");
+        if (!candidate.certifications.length) risks.push("No Workday certification evidence");
+        if (skillHits.length < Math.ceil(req.skills.length * 0.45)) risks.push("Skill coverage gap");
+        return {
+          ...candidate,
+          score,
+          risk: risks.join(", ") || "No material risk flagged",
+          masked: pii.masked,
+          piiMap: pii.map,
+          extracted: {
+            skills: candidate.skills,
+            experience: candidate.experience,
+            domain: candidate.domain,
+            certifications: candidate.certifications,
+            rate: candidate.rate,
+            availability: candidate.availability,
+            skillHits
+          },
+          stage: score >= 72 && candidate.stage === "Resume Bank" ? "Shortlisted" : candidate.stage
+        };
+      }).sort((a, b) => b.score - a.score);
+      state.activities.unshift(`AI match completed across ${state.candidates.length} resumes. Top score: ${state.candidates[0].score}.`);
+      render();
+    }
+
+    function generateJD() {
+      const req = requirementSignals();
+      return `${state.jobTitle}
+
+About the engagement
+We are hiring ${state.headcount} ${state.jobTitle} resources for a regulated enterprise client. The consultant will support Workday HCM configuration, integrations, discovery, UAT, and production readiness across healthcare HR operations.
+
+Key responsibilities
+- Lead Workday HCM workshops with client HR, IT, security, and operations stakeholders.
+- Configure and validate Core HR, Absence, Time Tracking, tenant setup, reports, EIB loads, calculated fields, and integration handoffs.
+- Translate business requirements into Workday design decisions, test scenarios, cutover steps, and production support plans.
+- Partner with recruiters, client interviewers, and delivery managers to maintain compliance and documentation discipline.
+
+Required experience
+- ${req.minExperience}+ years total HR technology experience with strong hands-on Workday HCM delivery.
+- Practical experience in ${req.skills.slice(0, 9).join(", ")}.
+- Ability to work inside budget, onboarding, background verification, VPN, and client asset constraints.
+- Healthcare, insurance, or similarly regulated domain exposure preferred.
+
+Preferred credentials
+- Workday HCM certification preferred.
+- Workday Integration certification is a plus.
+
+Commercial and onboarding details
+- Budget guardrail: INR ${state.budget} LPA equivalent or aligned vendor rate cap.
+- Start target: within 30 days.
+- Required assets: laptop, secure VPN, Workday sandbox access, client email, and completed background verification.
+
+Selection process
+Recruiter screen, technical Workday panel, client stakeholder round, and final commercial approval.`;
+    }
+
+    function scoreClass(score) {
+      if (score >= 75) return "score";
+      if (score >= 55) return "score mid";
+      return "score low";
+    }
+
+    function candidateAnalysis(c) {
+      const gaps = c.risk === "No material risk flagged" ? "No major gap flagged by the rules engine." : c.risk;
+      const hits = c.extracted.skillHits && c.extracted.skillHits.length ? c.extracted.skillHits.join(", ") : "Run AI Match to populate matched skills";
+      return `Recommendation: ${c.score >= 80 ? "Advance to client-facing technical round" : c.score >= 65 ? "Proceed with recruiter validation before panel" : "Hold unless talent pool is thin"}.
+
+Evidence: matched skills include ${hits}. ${c.experience} years experience, ${c.domain} domain exposure, rate ${c.rate} against budget ${state.budget}.
+
+Risks and controls: ${gaps}. Validate certification documents, notice period, right-to-work, rate card approval, and conflict checks before submission.`;
+    }
+
+    function renderNav() {
+      document.getElementById("nav").innerHTML = navItems.map(([id, icon, label]) =>
+        `<button class="nav-btn ${state.view === id ? "active" : ""}" data-view="${id}"><span class="nav-icon">${icon}</span>${label}</button>`
+      ).join("");
+      document.querySelectorAll(".nav-btn").forEach(btn => btn.onclick = () => {
+        state.view = btn.dataset.view;
+        render();
+      });
+    }
+
+    function renderHeader() {
+      const item = navItems.find(([id]) => id === state.view);
+      document.getElementById("pageTitle").textContent = item[2];
+      document.getElementById("pageSubtitle").textContent = item[3];
+    }
+
+    function dashboardView() {
+      const shortlisted = state.candidates.filter(c => stages.includes(c.stage)).length;
+      const avgScore = Math.round(state.candidates.reduce((sum, c) => sum + c.score, 0) / state.candidates.length) || 0;
+      const aboveBudget = state.candidates.filter(c => c.rate > state.budget && stages.includes(c.stage)).length;
+      const top = state.candidates.slice(0, 5);
+      document.getElementById("dashboard").innerHTML = `
+        <div class="metrics">
+          <div class="metric"><div class="label">Open headcount</div><div class="value">${state.headcount}</div><div class="delta">Client-approved requisition</div></div>
+          <div class="metric"><div class="label">Resume bank</div><div class="value">${state.candidates.length}</div><div class="delta">Parsed and masked before AI use</div></div>
+          <div class="metric"><div class="label">Shortlisted</div><div class="value">${shortlisted}</div><div class="delta">Across active hiring stages</div></div>
+          <div class="metric"><div class="label">Avg match score</div><div class="value">${avgScore}</div><div class="delta">${aboveBudget} active budget exceptions</div></div>
+        </div>
+        <div class="grid-2">
+          <div class="panel">
+            <div class="panel-title"><h2>Top AI Ranked Candidates</h2><button class="btn" onclick="setView('candidates')">Open List</button></div>
+            <table>
+              <thead><tr><th>Candidate</th><th>Fit</th><th>Commercials</th><th>Risk</th><th></th></tr></thead>
+              <tbody>${top.map(c => `<tr>
+                <td><strong>${c.name}</strong><div class="small">${c.location} - ${c.experience} yrs - ${c.domain}</div></td>
+                <td><span class="${scoreClass(c.score)}">${c.score}</span></td>
+                <td>${c.rate} LPA<div class="small">Budget ${state.budget}</div></td>
+                <td>${riskPill(c.risk)}</td>
+                <td><button class="btn" onclick="openCandidate(${c.id})">Review</button></td>
+              </tr>`).join("")}</tbody>
+            </table>
+          </div>
+          <div class="panel">
+            <div class="panel-title"><h2>AI Operations Log</h2><span class="pill blue">Auditable</span></div>
+            <div class="activity">${state.activities.map(a => `<div class="activity-row">${a}<div class="small">${new Date().toLocaleString()}</div></div>`).join("")}</div>
+          </div>
+        </div>`;
+    }
+
+    function requisitionView() {
+      document.getElementById("requisition").innerHTML = `
+        <div class="grid-2">
+          <div class="panel">
+            <div class="panel-title"><h2>Client Requirement Intake</h2><button class="btn blue" id="generateJdBtn">Generate JD</button></div>
+            <div class="form-grid">
+              <label>Role title<input id="jobTitleInput" value="${state.jobTitle}"></label>
+              <label>Headcount<input id="headcountInput" type="number" min="1" value="${state.headcount}"></label>
+              <label>Budget cap<input id="budgetInput" type="number" min="1" value="${state.budget}"></label>
+              <label>Priority<select><option>Critical - client committed</option><option>Standard</option><option>Backfill</option></select></label>
+              <label class="span-2">Detailed requirement<textarea id="requirementInput">${state.requirement}</textarea></label>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="panel-title"><h2>Career Portal Job Description</h2><span class="pill green">Ready to publish</span></div>
+            <div class="jd-output" id="jdOutput">${generateJD()}</div>
+          </div>
+        </div>
+        <div class="grid-3">
+          <div class="panel"><h3>Governance</h3><p class="small">Every requisition stores budget guardrails, assets, compliance checks, selection rounds, and approval ownership before sourcing starts.</p></div>
+          <div class="panel"><h3>AI Guardrails</h3><p class="small">The model receives masked profile facts, not raw PII. Fit scores are explainable and can be audited by skill, domain, budget, and certification evidence.</p></div>
+          <div class="panel"><h3>Vendor Workflow</h3><p class="small">Third-party resume sources are tracked with source tags, duplicate controls, data retention policy, and candidate consent checkpoints.</p></div>
+        </div>`;
+      document.getElementById("generateJdBtn").onclick = () => {
+        state.jobTitle = document.getElementById("jobTitleInput").value;
+        state.headcount = Number(document.getElementById("headcountInput").value);
+        state.budget = Number(document.getElementById("budgetInput").value);
+        state.requirement = document.getElementById("requirementInput").value;
+        state.activities.unshift(`Job description generated for ${state.jobTitle}.`);
+        render();
+      };
+    }
+
+    function riskPill(risk) {
+      if (!risk || risk === "No material risk flagged") return `<span class="pill green">Clear</span>`;
+      return risk.split(", ").map(r => `<span class="pill red">${r}</span>`).join("");
+    }
+
+    function candidatesView() {
+      const filtered = state.candidates.filter(c => {
+        const q = state.filters.q.toLowerCase();
+        const inText = `${c.name} ${c.skills.join(" ")} ${c.domain} ${c.location}`.toLowerCase().includes(q);
+        const inStage = state.filters.stage === "All" || c.stage === state.filters.stage;
+        return inText && inStage && c.score >= state.filters.minScore;
+      });
+      document.getElementById("candidates").innerHTML = `
+        <div class="panel">
+          <div class="toolbar">
+            <div class="tabs">
+              ${["All","Resume Bank",...stages].map(s => `<button class="tab ${state.filters.stage === s ? "active" : ""}" onclick="setStageFilter('${s}')">${s}</button>`).join("")}
+            </div>
+            <div class="header-actions">
+              <input class="searchbar" id="candidateSearch" placeholder="Search skills, domain, location" value="${state.filters.q}">
+              <input id="resumeUpload" type="file" multiple accept=".txt,.pdf,.doc,.docx,.rtf">
+              <button class="btn" id="uploadBtn">Parse Uploads</button>
+            </div>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-title"><h2>Resume Intelligence Table</h2><span class="pill violet">${filtered.length} visible</span></div>
+          <table>
+            <thead><tr><th>Candidate</th><th>AI Fit</th><th>Skills Extracted</th><th>PII Masking</th><th>Stage</th><th></th></tr></thead>
+            <tbody>${filtered.map(c => `<tr>
+              <td><strong>${c.name}</strong><div class="small">${c.source} - ${c.location} - ${c.experience} yrs</div></td>
+              <td><span class="${scoreClass(c.score)}">${c.score}</span><div class="small">${c.rate} LPA</div></td>
+              <td>${c.skills.slice(0, 6).map(s => `<span class="pill">${s}</span>`).join("")}</td>
+              <td><span class="pill green">Masked</span><div class="small">NAME_1, EMAIL_1, PHONE_1</div></td>
+              <td><select onchange="moveCandidate(${c.id}, this.value)">${["Resume Bank",...stages,"Rejected"].map(s => `<option ${c.stage === s ? "selected" : ""}>${s}</option>`).join("")}</select></td>
+              <td><button class="btn" onclick="openCandidate(${c.id})">Inspect</button></td>
+            </tr>`).join("")}</tbody>
+          </table>
+        </div>`;
+      document.getElementById("candidateSearch").oninput = e => { state.filters.q = e.target.value; candidatesView(); };
+      document.getElementById("uploadBtn").onclick = parseUploads;
+    }
+
+    function parseUploads() {
+      const input = document.getElementById("resumeUpload");
+      const files = Array.from(input.files || []);
+      if (!files.length) return;
+      files.forEach((file, idx) => {
+        const base = file.name.replace(/\.[^.]+$/, "").replace(/[_-]+/g, " ").replace(/\b\w/g, c => c.toUpperCase());
+        const candidate = makeCandidate([
+          base || `Uploaded Candidate ${idx + 1}`,
+          `${base.toLowerCase().replaceAll(" ", ".")}@masked-upload.local`,
+          "+00 00000 00000",
+          "Uploaded",
+          6 + idx,
+          Math.max(24, state.budget - idx),
+          ["Workday HCM","Core HR","EIB","UAT","Reports","Production Support"],
+          ["Evidence pending"],
+          "Healthcare",
+          "To be confirmed",
+          `Uploaded resume ${file.name}. Enterprise parser would extract text from PDF, DOCX, RTF, or image OCR, mask PII, then pass normalized facts to the ranking service.`
+        ], state.candidates.length + idx + 1);
+        state.candidates.push(candidate);
+      });
+      state.activities.unshift(`${files.length} uploaded resume files queued for parsing, PII masking, extraction, and vector indexing.`);
+      runMatch();
+    }
+
+    function pipelineView() {
+      document.getElementById("pipeline").innerHTML = `
+        <div class="panel">
+          <div class="panel-title"><h2>Interview Pipeline</h2><button class="btn blue" onclick="scheduleTop()">Schedule Top 3</button></div>
+          <div class="pipeline">
+            ${stages.map(stage => {
+              const list = state.candidates.filter(c => c.stage === stage);
+              return `<div class="stage">
+                <div class="stage-title"><span>${stage}</span><span class="pill">${list.length}</span></div>
+                <div class="stage-list">${list.map(c => `<div class="candidate-card">
+                  <div class="candidate-head"><div><div class="candidate-name">${c.name}</div><div class="small">${c.experience} yrs - ${c.domain}</div></div><span class="${scoreClass(c.score)}">${c.score}</span></div>
+                  <div>${c.skills.slice(0,3).map(s => `<span class="pill">${s}</span>`).join("")}</div>
+                  <div class="header-actions">
+                    <button class="btn" onclick="openCandidate(${c.id})">Scorecard</button>
+                    <button class="btn" onclick="advance(${c.id})">Advance</button>
+                  </div>
+                </div>`).join("") || `<div class="empty">No candidates</div>`}</div>
+              </div>`;
+            }).join("")}
+          </div>
+        </div>`;
+    }
+
+    function analyticsView() {
+      const active = state.candidates.filter(c => stages.includes(c.stage));
+      const avg = active.length ? Math.round(active.reduce((s, c) => s + c.score, 0) / active.length) : 0;
+      const cert = active.length ? Math.round(active.filter(c => c.certifications.length).length / active.length * 100) : 0;
+      const budget = active.length ? Math.round(active.filter(c => c.rate <= state.budget).length / active.length * 100) : 0;
+      const domain = active.length ? Math.round(active.filter(c => c.domain === "Healthcare").length / active.length * 100) : 0;
+      document.getElementById("analytics").innerHTML = `
+        <div class="grid-3">
+          ${metricBar("Average fit quality", avg)}
+          ${metricBar("Certification evidence", cert)}
+          ${metricBar("Within budget", budget)}
+        </div>
+        <div class="grid-2">
+          <div class="panel">
+            <div class="panel-title"><h2>Hiring Quality Controls</h2><span class="pill blue">${domain}% domain aligned</span></div>
+            <table>
+              <thead><tr><th>Control</th><th>Status</th><th>Action</th></tr></thead>
+              <tbody>
+                <tr><td>PII minimization before LLM extraction</td><td><span class="pill green">Enabled</span></td><td>Mask names, emails, phones, IDs, addresses before external model calls.</td></tr>
+                <tr><td>Budget exception workflow</td><td><span class="pill ${budget >= 80 ? "green" : "red"}">${budget}% within cap</span></td><td>Require delivery head approval for above-cap candidates.</td></tr>
+                <tr><td>Certification validation</td><td><span class="pill ${cert >= 70 ? "green" : "red"}">${cert}% evidenced</span></td><td>Collect certificates before client submission.</td></tr>
+                <tr><td>Explainable AI ranking</td><td><span class="pill green">Active</span></td><td>Score decomposes into skills, experience, budget, domain, and credential match.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="panel">
+            <div class="panel-title"><h2>Enterprise Architecture Blueprint</h2></div>
+            <div class="analysis-box">
+              Intake service -> JD generator -> resume ingestion workers -> OCR/PDF/DOCX parsers -> PII vault and masking service -> LLM fact extractor -> embedding service -> vector database -> ranking engine -> ATS workflow -> interview scheduler -> scorecards -> offer and onboarding handoff.
+            </div>
+            <div class="analysis-box risk">
+              Production requirements: consent capture, data retention, encryption, RBAC, vendor source audit, model prompt/version logging, adverse-impact monitoring, human review before rejection, and integration with HRIS, calendar, email, e-signature, and background verification vendors.
+            </div>
+          </div>
+        </div>`;
+    }
+
+    function metricBar(label, value) {
+      return `<div class="panel"><h2>${label}</h2><div class="value" style="font-size:30px;font-weight:900;margin:10px 0">${value}%</div><div class="bar"><span style="width:${value}%"></span></div></div>`;
+    }
+
+    function openCandidate(id) {
+      const c = state.candidates.find(x => x.id === id);
+      state.selectedCandidateId = id;
+      document.getElementById("modalTitle").textContent = c.name;
+      document.getElementById("modalSub").textContent = `${c.location} - ${c.experience} years - ${c.source}`;
+      document.getElementById("modalContent").innerHTML = `
+        <div class="grid-2">
+          <div>
+            <h3>AI Analysis</h3>
+            <div class="analysis-box">${candidateAnalysis(c).replaceAll("\n", "<br>")}</div>
+          </div>
+          <div>
+            <h3>Masked Resume Payload</h3>
+            <div class="jd-output">${c.masked || maskPII(c).masked}</div>
+          </div>
+        </div>
+        <div class="grid-3">
+          <div class="panel"><h3>Commercial Fit</h3><div class="${scoreClass(c.score)}">${c.score}</div><p class="small">Rate ${c.rate} vs budget ${state.budget}</p></div>
+          <div class="panel"><h3>Credential Evidence</h3><p>${c.certifications.length ? c.certifications.map(x => `<span class="pill green">${x}</span>`).join("") : `<span class="pill red">Missing</span>`}</p></div>
+          <div class="panel"><h3>Stage</h3><select onchange="moveCandidate(${c.id}, this.value); openCandidate(${c.id});">${["Resume Bank",...stages,"Rejected"].map(s => `<option ${c.stage === s ? "selected" : ""}>${s}</option>`).join("")}</select></div>
+        </div>
+        <div class="panel">
+          <h3>Recruiter / Interview Comments</h3>
+          <div class="activity">${c.notes.map(n => `<div class="activity-row">${n}</div>`).join("") || `<div class="empty">No comments yet</div>`}</div>
+          <div class="form-grid" style="margin-top:12px">
+            <label class="span-2">Add comment<textarea id="noteInput" placeholder="Add screen feedback, technical score, client concern, or offer condition"></textarea></label>
+            <button class="btn blue" onclick="addNote(${c.id})">Save Comment</button>
+            <button class="btn primary" onclick="scheduleCandidate(${c.id})">Schedule Interview</button>
+          </div>
+        </div>`;
+      document.getElementById("candidateModal").classList.add("open");
+      document.getElementById("candidateModal").setAttribute("aria-hidden", "false");
+    }
+
+    function addNote(id) {
+      const text = document.getElementById("noteInput").value.trim();
+      if (!text) return;
+      const c = state.candidates.find(x => x.id === id);
+      c.notes.unshift(text);
+      state.activities.unshift(`Comment added for ${c.name}.`);
+      openCandidate(id);
+      renderViewsOnly();
+    }
+
+    function scheduleCandidate(id) {
+      const c = state.candidates.find(x => x.id === id);
+      if (c.stage === "Shortlisted") c.stage = "Screening";
+      c.notes.unshift("Interview scheduled: recruiter screen followed by Workday technical panel. Calendar integration event prepared.");
+      state.activities.unshift(`Interview schedule prepared for ${c.name}.`);
+      openCandidate(id);
+      renderViewsOnly();
+    }
+
+    function scheduleTop() {
+      state.candidates.slice(0, 3).forEach(c => {
+        c.stage = c.stage === "Resume Bank" ? "Screening" : c.stage;
+        c.notes.unshift("Auto-scheduled as top-ranked candidate for hiring panel review.");
+      });
+      state.activities.unshift("Top 3 candidates queued for interview scheduling.");
+      render();
+    }
+
+    function advance(id) {
+      const c = state.candidates.find(x => x.id === id);
+      const index = stages.indexOf(c.stage);
+      if (index >= 0 && index < stages.length - 1) c.stage = stages[index + 1];
+      c.notes.unshift(`Advanced to ${c.stage} after review.`);
+      state.activities.unshift(`${c.name} advanced to ${c.stage}.`);
+      render();
+    }
+
+    function moveCandidate(id, stage) {
+      const c = state.candidates.find(x => x.id === id);
+      c.stage = stage;
+      state.activities.unshift(`${c.name} moved to ${stage}.`);
+      render();
+    }
+
+    function setView(view) { state.view = view; render(); }
+    function setStageFilter(stage) { state.filters.stage = stage; render(); }
+
+    function renderViewsOnly() {
+      dashboardView();
+      requisitionView();
+      candidatesView();
+      pipelineView();
+      analyticsView();
+    }
+
+    function render() {
+      renderNav();
+      renderHeader();
+      document.querySelectorAll(".view").forEach(v => v.classList.toggle("active", v.id === state.view));
+      renderViewsOnly();
+    }
+
+    document.getElementById("rankBtn").onclick = runMatch;
+    document.getElementById("seedBtn").onclick = () => {
+      state.candidates = expandSeeds();
+      state.activities.unshift("Demo data restored.");
+      runMatch();
+    };
+    document.getElementById("closeModal").onclick = () => {
+      document.getElementById("candidateModal").classList.remove("open");
+      document.getElementById("candidateModal").setAttribute("aria-hidden", "true");
+    };
+    document.getElementById("candidateModal").onclick = e => {
+      if (e.target.id === "candidateModal") document.getElementById("closeModal").click();
+    };
+
+    runMatch();
+  </script>
+</body>
+</html>
